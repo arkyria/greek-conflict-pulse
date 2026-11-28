@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>Δοκιμαστική Εφημερίδα</title>
+  <link>https://www.example.gr/</link>
+  <language>el</language>
+  <item>
+    <title>Νέα επίθεση με drones στο Κίεβο</title>
+    <link>https://www.example.gr/world/12345/?utm_source=rss&amp;utm_medium=feed</link>
+    <guid isPermaLink="false">example-12345</guid>
+    <pubDate>Sun, 15 Nov 2026 20:41:00 +0200</pubDate>
+    <category>Κόσμος</category>
+    <description><![CDATA[<p>Σφοδρή <b>επίθεση</b> &amp; εκρήξεις τη νύχτα.</p>]]></description>
+  </item>
+  <item>
+    <title>Συνάντηση Μητσοτάκη - Ερντογάν στη Νέα Υόρκη</title>
+    <link>https://www.example.gr/politics/67890#comments</link>
+    <guid isPermaLink="false">example-67890</guid>
+    <pubDate>Sun, 15 Nov 2026 18:00:00 +0200</pubDate>
+    <category>Πολιτική</category>
+    <description>Τι συζητήθηκε για το Αιγαίο.</description>
+  </item>
+  <item>
+    <title>Item without a link is skipped</title>
+    <guid>no-link</guid>
+  </item>
+</channel>
+</rss>

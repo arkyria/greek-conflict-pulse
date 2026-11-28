@@ -1,0 +1,49 @@
+# Plan B: only use this if Databricks serverless cannot reach the Greek news
+# sites (check bronze.feed_runs for network errors after the first job run).
+#
+# GitHub runs the poller and uploads the files to the Databricks volume; the
+# Databricks pipeline then picks them up as usual.
+#
+# Needs two repository secrets: DATABRICKS_HOST and DATABRICKS_TOKEN.
+name: poll-fallback
+on:
+  workflow_dispatch:
+  # Uncomment to run every 15 minutes (GitHub may delay scheduled runs at busy times).
+  # schedule:
+  #   - cron: "*/15 * * * *"
+
+concurrency: poll   # never two runs at once - they would fight over the state file
+
+env:
+  CATALOG: gcp
+  DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+  DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: databricks/setup-cli@main
+      - run: pip install -e .
+
+      - name: Download state
+        run: |
+          mkdir -p data/state
+          databricks fs cp dbfs:/Volumes/$CATALOG/bronze/state/rss_state.json data/state/rss_state.json || echo "no state yet"
+
+      - name: Poll
+        run: gcp-ingest poll --max-priority 1 --landing data/landing --state data/state/rss_state.json
+
+      - name: Upload files and state
+        run: |
+          if [ -d data/landing ]; then
+            databricks fs cp -r data/landing dbfs:/Volumes/$CATALOG/bronze/landing
+          fi
+          databricks fs cp --overwrite data/state/rss_state.json dbfs:/Volumes/$CATALOG/bronze/state/rss_state.json
+
+      - name: Refresh pipeline
+        run: databricks bundle run gcp_rss_pipeline -t prod

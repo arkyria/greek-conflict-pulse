@@ -1,0 +1,20 @@
+source_id,name,domain,homepage,candidate_feeds,feed_verified,outlet_type,leaning_draft,owner_draft,language,priority,notes
+protothema,Πρώτο Θέμα,protothema.gr,https://www.protothema.gr/,https://www.protothema.gr/rss|https://www.protothema.gr/rss/,true,newspaper,centre-right,TBD,el,1,Verified 2026-11-28 (/rss/news/general/ redirects to /rss). Very active comment section - Phase 3
+skai,ΣΚΑΪ,skai.gr,https://www.skai.gr/,https://www.skai.gr/rss.xml|https://www.skai.gr/feed.xml,true,broadcaster,centre-right,Alafouzos family (verify),el,1,Verified 2026-11-28. Promoted to MVP in place of Kathimerini (same owner group). Compare rss.xml vs feed.xml entries
+tovima,Το Βήμα,tovima.gr,https://www.tovima.gr/,https://www.tovima.gr/feed/,true,newspaper,centre-left (historically),Alter Ego Media (verify),el,1,Verified 2026-11-28
+efsyn,Η Εφημερίδα των Συντακτών,efsyn.gr,https://www.efsyn.gr/,https://www.efsyn.gr/feed/,true,newspaper,left / centre-left,Journalists' cooperative,el,1,Verified 2026-11-28 (rss.xml redirects to /feed/). Eurotopics: centre-left; Wikipedia: left-wing
+ertnews,ΕΡΤ News,ertnews.gr,https://www.ertnews.gr/,https://www.ertnews.gr/feed/,true,public_broadcaster,public broadcaster,Hellenic state (ERT S.A.),el,1,Verified 2026-11-28. Government-appointed management - label separately from private media
+tanea,Τα Νέα,tanea.gr,https://www.tanea.gr/,https://www.tanea.gr/feed/,true,newspaper,centre-left (historically),Alter Ego Media (verify),el,2,Verified 2026-11-28
+in_gr,in.gr,in.gr,https://www.in.gr/,https://www.in.gr/feed/,true,web,centre,Alter Ego Media (verify),el,2,Verified 2026-11-28
+iefimerida,iefimerida,iefimerida.gr,https://www.iefimerida.gr/,https://www.iefimerida.gr/rss.xml,true,web,centre-right,TBD,el,2,Verified 2026-11-28. Active comment section
+naftemporiki,Ναυτεμπορική,naftemporiki.gr,https://www.naftemporiki.gr/,https://www.naftemporiki.gr/feed/,true,business,business,TBD,el,2,Verified 2026-11-28
+avgi,Η Αυγή,avgi.gr,https://www.avgi.gr/,https://www.avgi.gr/rss.xml,true,party_affiliated,left,SYRIZA-affiliated (verify),el,2,Verified 2026-11-28. Homepage returns 403 to bots - watch for skipped_robots
+rizospastis_902,902.gr / Ριζοσπάστης,902.gr,https://www.902.gr/,https://www.902.gr/feed/recent,false,party_affiliated,communist (KKE),KKE,el,2,/rss.xml and /rss return a page but not a feed. /feed/recent listed by Feeder - run discover --only rizospastis_902
+documento,Documento,documentonews.gr,https://www.documentonews.gr/,https://www.documentonews.gr/feed/,true,newspaper,left,TBD,el,2,Verified 2026-11-28. Other paths return 403 - watch for skipped_robots
+dimokratia,Δημοκρατία,dimokratia.gr,https://www.dimokratia.gr/,https://www.dimokratia.gr/feed/,true,newspaper,right / nationalist-right,TBD,el,2,Verified 2026-11-28
+newsbomb,Newsbomb,newsbomb.gr,https://www.newsbomb.gr/,https://www.newsbomb.gr/oles-oi-eidhseis?format=feed&type=rss,true,web,TBD,TBD,el,2,Verified 2026-11-28 (Joomla feed; atom version has the same items). Active comment section
+cnn_gr,CNN Greece,cnn.gr,https://www.cnn.gr/,https://www.cnn.gr/eidhseis?format=feed&type=rss,true,web,TBD,TBD,el,2,Verified 2026-11-28 (Joomla feed)
+enikos,enikos,enikos.gr,https://www.enikos.gr/,https://www.enikos.gr/feed/,true,web,TBD,TBD,el,2,Verified 2026-11-28
+kathimerini,Η Καθημερινή,kathimerini.gr,https://www.kathimerini.gr/,,false,newspaper,centre-right,Themistoklis Alafouzos,el,9,DISABLED: no public feed (/feed/ = 410 Gone; /rss = 403). Its owner group is covered by Skai. Revisit in Phase 1b via sitemap if allowed
+liberal_gr,liberal.gr,liberal.gr,https://www.liberal.gr/,,false,web,centre-right / liberal,TBD,el,9,DISABLED: no feed found (all paths 404). Centre-right already covered by protothema / iefimerida / skai
+news247,News 24/7,news247.gr,https://www.news247.gr/,,false,web,TBD,TBD,el,9,DISABLED: feed paths return 403 to our bot. Respect the block - do not change the User-Agent to get around it

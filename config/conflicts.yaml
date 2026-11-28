@@ -1,0 +1,102 @@
+# Conflict registry (draft) - review before use.
+#
+# Keywords are STEMS, matched after normalisation (lowercase, accents removed,
+# final sigma -> σ) at the START of a word. "ουκραν" matches Ουκρανία,
+# Ουκρανίας, ουκρανικός, ουκρανοί...
+#
+# This list reflects the situation as of mid-2026. Conflicts start, end and
+# change name - review it monthly and add an end_date instead of deleting rows,
+# so historical data keeps its label.
+#
+# acled_country / ucdp_conflict_id are filled in during Phase 4.
+
+# Step 1 filter: is the text about armed conflict at all?
+generic_conflict_stems:
+  el: [πολεμ, εισβολ, βομβαρδ, επιδρομ, εκεχειρ, ανακωχ, πυραυλ, μαχητ, στρατιωτ,
+       ενοπλ, drone, ντρον, ομηρ, κατοχ, μετωπ, αντεπιθεσ, πυρηνικ, νατο, οηε]
+  en: [war, invasion, airstrike, ceasefire, truce, missile, militar, troops,
+       armed, drone, hostage, frontline, offensive, nuclear, nato]
+
+conflicts:
+  - conflict_id: russia_ukraine
+    name_el: Πόλεμος Ρωσίας - Ουκρανίας
+    name_en: Russia-Ukraine war
+    type: interstate_war
+    start_date: 2022-02-24
+    end_date: null
+    stems_el: [ουκραν, κιεβ, χαρκοβ, οδησσ, ντονμπασ, ντονετσκ, ζαπορι, κριμαι, ζελενσκ, πουτιν, κρεμλιν]
+    stems_en: [ukrain, kyiv, kiev, kharkiv, odesa, donbas, donetsk, zaporizh, crimea, zelensk, putin, kremlin]
+    acled_country: [Ukraine, Russia]
+
+  - conflict_id: israel_gaza
+    name_el: Ισραήλ - Γάζα
+    name_en: Israel-Gaza war
+    type: interstate_or_nonstate
+    start_date: 2023-10-07
+    end_date: null
+    stems_el: [γαζα, χαμασ, παλαιστιν, δυτικη οχθη, ραφαχ, νετανιαχου, ισραηλ]
+    stems_en: [gaza, hamas, palestin, west bank, rafah, netanyahu, israel]
+    acled_country: [Palestine, Israel]
+
+  - conflict_id: israel_lebanon
+    name_el: Ισραήλ - Λίβανος / Χεζμπολάχ
+    name_en: Israel-Lebanon / Hezbollah
+    type: interstate_or_nonstate
+    start_date: 2023-10-08
+    end_date: null
+    stems_el: [λιβαν, χεζμπολαχ, βηρυτ]
+    stems_en: [leban, hezbollah, beirut]
+    acled_country: [Lebanon]
+
+  - conflict_id: iran_israel_us
+    name_el: Ιράν - Ισραήλ / ΗΠΑ
+    name_en: Iran-Israel / US confrontation
+    type: interstate_war
+    start_date: 2024-04-13
+    end_date: null
+    stems_el: [ιραν, τεχεραν, χαμενε, φρουροι τησ επαναστασησ]
+    stems_en: [iran, tehran, khamenei, irgc, revolutionary guard]
+    acled_country: [Iran]
+
+  - conflict_id: red_sea_houthis
+    name_el: Ερυθρά Θάλασσα / Χούθι
+    name_en: Red Sea / Houthi attacks on shipping
+    type: nonstate_maritime
+    start_date: 2023-10-19
+    end_date: null
+    stems_el: [χουθι, υεμεν, ερυθρα θαλασσα, ασπιδεσ]
+    stems_en: [houthi, yemen, red sea, aspides]
+    acled_country: [Yemen]
+    notes: Strong Greek angle - Greek-owned shipping and the EU Aspides mission
+
+  - conflict_id: sudan
+    name_el: Εμφύλιος στο Σουδάν
+    name_en: Sudan civil war
+    type: civil_war
+    start_date: 2023-04-15
+    end_date: null
+    stems_el: [σουδαν, χαρτουμ, νταρφουρ, ταχειεσ δυναμεισ υποστηριξησ]
+    stems_en: [sudan, khartoum, darfur, rapid support forces]
+    acled_country: [Sudan]
+    notes: Likely heavily under-covered in Greek media - good test for coverage vs severity
+
+  - conflict_id: drc_m23
+    name_el: ΛΔ Κονγκό - M23
+    name_en: DR Congo - M23
+    type: civil_war
+    start_date: 2022-03-01
+    end_date: null
+    stems_el: [κονγκο, κινσασα, γκομα, m23]
+    stems_en: [congo, kinshasa, goma, m23]
+    acled_country: [Democratic Republic of Congo]
+
+  - conflict_id: greece_turkey_tensions
+    name_el: Ελληνοτουρκικά
+    name_en: Greece-Turkey tensions
+    type: tension_no_armed_conflict
+    start_date: null
+    end_date: null
+    stems_el: [ελληνοτουρκ, τουρκ, ερντογαν, αιγαι, υφαλοκρηπιδ, γκριζεσ ζωνεσ, παραβιασ, casus belli, κυπρ]
+    stems_en: [turk, erdogan, aegean, continental shelf, grey zones, airspace violation, casus belli, cyprus]
+    acled_country: []
+    notes: Not an armed conflict - keep it separate in every analysis; "τουρκ" is broad, needs the generic filter too

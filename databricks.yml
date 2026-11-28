@@ -1,0 +1,85 @@
+# Databricks Asset Bundle - deploy with:
+#   databricks bundle validate
+#   databricks bundle deploy -t dev
+#   databricks bundle run gcp_rss_job -t dev
+bundle:
+  name: greek-conflict-pulse
+
+variables:
+  catalog:
+    description: Unity Catalog that holds ref / bronze / silver / gold
+    default: gcp
+  max_priority:
+    description: 1 = the 5 MVP outlets, 2 = all outlets in sources.csv
+    default: "1"
+
+sync:
+  include:
+    - src/**
+    - config/**
+    - databricks/**
+
+resources:
+  pipelines:
+    gcp_rss_pipeline:
+      name: gcp-rss-bronze-silver
+      catalog: ${var.catalog}
+      schema: bronze               # default schema; tables use fully qualified names
+      serverless: true
+      continuous: false            # triggered by the job after each poll
+      channel: CURRENT
+      configuration:
+        gcp.catalog: ${var.catalog}
+      libraries:
+        - file:
+            path: ./databricks/pipelines/bronze_silver_rss.py
+
+  jobs:
+    gcp_rss_job:
+      name: gcp-rss-poll-every-15-min
+      max_concurrent_runs: 1
+      schedule:
+        quartz_cron_expression: "0 0/15 * * * ?"
+        timezone_id: Europe/Athens
+        pause_status: PAUSED       # unpause in the UI once a manual run works
+      environments:
+        - environment_key: poller
+          spec:
+            environment_version: "2"
+            dependencies:
+              - feedparser>=6.0
+              - httpx>=0.27
+              - pyyaml>=6.0
+      tasks:
+        - task_key: poll_feeds
+          environment_key: poller
+          spark_python_task:
+            python_file: ./databricks/jobs/run_poll.py
+            parameters:
+              - --repo-root
+              - ${workspace.file_path}
+              - --catalog
+              - ${var.catalog}
+              - --max-priority
+              - ${var.max_priority}
+          max_retries: 1
+          min_retry_interval_millis: 60000
+
+        - task_key: refresh_pipeline
+          depends_on:
+            - task_key: poll_feeds
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.gcp_rss_pipeline.id}
+
+targets:
+  dev:
+    mode: development
+    default: true
+    # host: https://<your-workspace>.cloud.databricks.com   # or set via `databricks auth login`
+
+  # Development mode pauses all schedules. Deploy to prod when you want the
+  # 15-minute schedule to actually run:  databricks bundle deploy -t prod
+  prod:
+    mode: production
+    workspace:
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/prod
