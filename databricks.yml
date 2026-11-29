@@ -1,7 +1,16 @@
-# Databricks Asset Bundle - deploy with:
-#   databricks bundle validate
-#   databricks bundle deploy -t dev
-#   databricks bundle run gcp_rss_job -t dev
+# Databricks Asset Bundle.
+#
+#   prod -> catalog gcp      : the real, scheduled pipeline (every 15 min)
+#   dev  -> catalog gcp_dev  : for trying changes; schedule always paused
+#
+# Each target MUST use its own catalog: a table can be owned by one pipeline only.
+#
+#   databricks bundle validate -t prod
+#   databricks bundle deploy   -t prod
+#   databricks bundle run gcp_rss_job -t prod
+#
+# Schedules of bundle-managed jobs are locked in the UI on purpose -
+# change pause_status / the cron below and redeploy.
 bundle:
   name: greek-conflict-pulse
 
@@ -12,6 +21,9 @@ variables:
   max_priority:
     description: 1 = the 5 MVP outlets, 2 = all outlets in sources.csv
     default: "1"
+  pause_status:
+    description: PAUSED or UNPAUSED - the 15-minute schedule
+    default: PAUSED
 
 sync:
   include:
@@ -36,12 +48,12 @@ resources:
 
   jobs:
     gcp_rss_job:
-      name: gcp-rss-poll-every-15-min
+      name: gcp-rss-poll-every-30-min
       max_concurrent_runs: 1
       schedule:
-        quartz_cron_expression: "0 0/15 * * * ?"
+        quartz_cron_expression: "0 0/30 * * * ?"
         timezone_id: Europe/Athens
-        pause_status: PAUSED       # unpause in the UI once a manual run works
+        pause_status: ${var.pause_status}
       environments:
         - environment_key: poller
           spec:
@@ -73,13 +85,15 @@ resources:
 
 targets:
   dev:
-    mode: development
-    default: true
-    # host: https://<your-workspace>.cloud.databricks.com   # or set via `databricks auth login`
+    mode: development          # prefixes names with [dev <user>] and pauses schedules
+    variables:
+      catalog: gcp_dev         # run 00_setup.sql with gcp -> gcp_dev before deploying dev
 
-  # Development mode pauses all schedules. Deploy to prod when you want the
-  # 15-minute schedule to actually run:  databricks bundle deploy -t prod
   prod:
     mode: production
+    default: true
+    variables:
+      catalog: gcp
+      pause_status: UNPAUSED   # set to PAUSED and redeploy to stop the schedule
     workspace:
       root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/prod
