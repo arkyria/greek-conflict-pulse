@@ -1,4 +1,4 @@
-"""Greek Conflict Pulse - ingestion package."""
+﻿"""Greek Conflict Pulse - ingestion package."""
 
 __version__ = "0.1.0"
 
